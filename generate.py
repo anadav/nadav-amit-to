@@ -113,6 +113,9 @@ def main() -> None:
     (OUT / "CNAME").write_text("nadav.amit.to\n", encoding="utf-8")
     (OUT / ".nojekyll").write_text("", encoding="utf-8")
     (OUT / "robots.txt").write_text("User-agent: *\nAllow: /\n", encoding="utf-8")
+    # Search Console's file verification of https://nadav.amit.to/ -- keep it.
+    (OUT / "googledc411b83ff7c28cf.html").write_text(
+        "google-site-verification: googledc411b83ff7c28cf.html", encoding="utf-8")
     print(f"wrote {len(pages)} redirect pages ({len(locs)} from the sitemap, "
           f"{len(OLD_SITE)} old Google Sites addresses) + 404.html")
 
