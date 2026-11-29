@@ -21,6 +21,9 @@ import urllib.request
 from pathlib import Path
 
 NEW = "https://nadav.amit.zone"
+# The google-site-verification tag in both templates proves Search Console
+# ownership of https://nadav.amit.to/. Keep it:
+# Google re-checks it, and the property is unverified once it disappears.
 OUT = Path(__file__).resolve().parent / "docs"  # GitHub Pages source: main, /docs
 
 # The old Google Sites site (seen in the Wayback Machine) -> its new home.
@@ -40,6 +43,7 @@ PAGE = """<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="google-site-verification" content="WnGQtQ1svFbbb7xkz7PIkqCvOI2Yjf1ZDjmcQPDRvAk">
 <title>Moved to nadav.amit.zone</title>
 <link rel="canonical" href="{url}">
 <meta http-equiv="refresh" content="0; url={url}">
@@ -55,6 +59,7 @@ FALLBACK = """<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="google-site-verification" content="WnGQtQ1svFbbb7xkz7PIkqCvOI2Yjf1ZDjmcQPDRvAk">
 <title>Moved to nadav.amit.zone</title>
 <script>location.replace("{new}" + location.pathname + location.search + location.hash);</script>
 <meta http-equiv="refresh" content="0; url={new}/">
